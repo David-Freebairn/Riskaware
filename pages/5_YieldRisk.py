@@ -22,7 +22,6 @@ from core.soil_xml import read_soil_xml
 from core.styles import apply_styles, save_station, load_station
 from core.dashboard_metrics import (
     compute_fallow_water_and_n_gain,
-    compute_full_season_nitrogen,
     compute_in_crop_rain,
     compute_photothermal_index,
     compute_crop_expectation_from_projection,
@@ -571,11 +570,6 @@ water_res, nitrogen_res = compute_fallow_water_and_n_gain(
     climate_df, profile, fallow_start_md, plant_md, today, sw_init_frac=0.05,
 )
 
-# Full-season nitrogen for the detail graph (fallow_start -> today/harvest)
-# The gauge percentile still uses nitrogen_res (fallow window only)
-nitrogen_full_res = compute_full_season_nitrogen(
-    climate_df, profile, fallow_start_md, plant_md, harvest_md, today, sw_init_frac=0.05,
-)
 rain_res = compute_in_crop_rain(climate_df, plant_md, today)
 ptq_res = compute_photothermal_index(climate_df, plant_md, today)
 
@@ -642,14 +636,6 @@ for i, (result, (color_low, color_high)) in enumerate(GAUGES):
     if st.session_state["graph_open"].get(i, False):
         if i == YIELD_GAUGE_INDEX:
             detail_fig = make_yield_projection_figure(yield_projection)
-        elif i == 1:
-            # Nitrogen — full-season series with plant date marker
-            plant_date_for_graph = pd.Timestamp(
-                (today.year - 1 if (plant_md[0], plant_md[1]) > (today.month, today.day)
-                 else today.year),
-                plant_md[0], plant_md[1]
-            ).date()
-            detail_fig = make_detail_figure(nitrogen_full_res, plant_date=plant_date_for_graph)
         else:
             detail_fig = make_detail_figure(result)
         st.plotly_chart(detail_fig, width="stretch", config={"displayModeBar": False}, key=f"detail_{i}")
