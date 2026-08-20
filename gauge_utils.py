@@ -397,7 +397,7 @@ def make_detail_figure(result, plant_date=None):
         customdata=[str(result.current_year)] * len(current), hovertemplate=hover_fmt,
     ))
 
-    # Plant date vertical line (for nitrogen full-season graph)
+    # Optional plant date vertical line (nitrogen full-season graph)
     if plant_date is not None:
         import pandas as _pd
         fig.add_vline(
@@ -408,10 +408,8 @@ def make_detail_figure(result, plant_date=None):
             annotation_font=dict(color="#1A4A6E", size=11),
         )
 
-    chart_title = result.label if result.label != result.unit else ""
-
     fig.update_layout(
-        title=dict(text=chart_title, font=dict(size=13, color="#1A4A6E"), x=0, pad=dict(l=0)),
+        title=dict(text=result.label, font=dict(size=13, color="#1A4A6E"), x=0),
         xaxis_title="Date", yaxis_title=unit,
         height=380,
         margin=dict(l=40, r=20, t=40, b=40),
