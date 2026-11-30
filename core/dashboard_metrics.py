@@ -14,7 +14,6 @@ Orchestrates the five metrics shown on the Season Tracker dashboard:
   5. crop_expectation (yield outlook) — French & Schultz style WUE calc
                              (only computed once today >= plant_date)
 
-
 Each metric returns a percentile rank vs. comparable historical years,
 using the calendar-aligned method in core.season_metrics, run once per
 metric per historical year using the SAME water-balance/nitrogen engine
