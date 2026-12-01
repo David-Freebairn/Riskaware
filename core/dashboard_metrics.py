@@ -8,11 +8,11 @@ Orchestrates the five metrics shown on the Season Tracker dashboard:
   2. fallow_nitrogen_gain — HowWetN mineralisation, fallow_start -> plant_date
                              (same fixed window as water gain)
   3. in_crop_rain         — cumulative rainfall, plant_date -> today
-                             (only computed once today >= plant_date)
+                             (only computed once today >= plant_date )
   4. photothermal_index   — CUMULATIVE PTQ (running sum), plant_date -> today
-                             (only computed once today >= plant_date)
+                             (only computed once today >= plant_date )
   5. crop_expectation (yield outlook) — French & Schultz style WUE calc
-                             (only computed once today >= plant_date)
+                             (only computed once today >= plant_date )
 
 Each metric returns a percentile rank vs. comparable historical years,
 using the calendar-aligned method in core.season_metrics, run once per
